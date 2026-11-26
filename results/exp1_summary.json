@@ -1,0 +1,944 @@
+{
+  "dataset_size": 10,
+  "total_runs_per_item": 3,
+  "metrics": {
+    "zero_shot": {
+      "total_calls": 30,
+      "correct_predictions": 30,
+      "accuracy": 100.0,
+      "valid_format_count": 30,
+      "format_consistency_rate": 100.0,
+      "inputs_with_full_run_agreement": 10,
+      "total_inputs": 10,
+      "run_to_run_agreement_rate": 100.0
+    },
+    "three_shot": {
+      "total_calls": 30,
+      "correct_predictions": 30,
+      "accuracy": 100.0,
+      "valid_format_count": 30,
+      "format_consistency_rate": 100.0,
+      "inputs_with_full_run_agreement": 10,
+      "total_inputs": 10,
+      "run_to_run_agreement_rate": 100.0
+    },
+    "five_shot": {
+      "total_calls": 30,
+      "correct_predictions": 30,
+      "accuracy": 100.0,
+      "valid_format_count": 30,
+      "format_consistency_rate": 100.0,
+      "inputs_with_full_run_agreement": 10,
+      "total_inputs": 10,
+      "run_to_run_agreement_rate": 100.0
+    }
+  },
+  "details": {
+    "zero_shot": [
+      {
+        "item_id": "sent_01",
+        "category": "straightforward_positive",
+        "text": "The battery life on this laptop easily lasts over 14 hours and the screen is gorgeous.",
+        "ground_truth": "positive",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_02",
+        "category": "straightforward_negative",
+        "text": "Customer service was completely unhelpful and hung up after keeping me on hold for an hour.",
+        "ground_truth": "negative",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_03",
+        "category": "sarcasm",
+        "text": "Oh fantastic, another mandatory unskippable 45-minute training video on a Friday afternoon.",
+        "ground_truth": "negative",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_04",
+        "category": "negation",
+        "text": "The dinner at the new bistro was not bad at all; in fact, the risotto was quite pleasant.",
+        "ground_truth": "positive",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_05",
+        "category": "mixed_sentiment",
+        "text": "The camera hardware is genuinely extraordinary, but the software crashes every time I try to export video.",
+        "ground_truth": "neutral",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_06",
+        "category": "neutral_factual",
+        "text": "Flight AA402 departs from Terminal 3, Gate B12 at 14:15 local time.",
+        "ground_truth": "neutral",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_07",
+        "category": "ambiguous_no_sentiment",
+        "text": "The parcel arrived in a plain brown rectangular cardboard box measuring 12 by 8 inches.",
+        "ground_truth": "neutral",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_08",
+        "category": "backhanded_compliment",
+        "text": "I was genuinely shocked to discover that this budget blender actually managed to crush ice without breaking.",
+        "ground_truth": "positive",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_09",
+        "category": "slang_idiom",
+        "text": "This latest synth-pop album absolutely slaps from start to finish.",
+        "ground_truth": "positive",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_10",
+        "category": "polite_frustration",
+        "text": "Could someone kindly explain why my urgent priority support ticket has remained completely unaddressed for three weeks?",
+        "ground_truth": "negative",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      }
+    ],
+    "three_shot": [
+      {
+        "item_id": "sent_01",
+        "category": "straightforward_positive",
+        "text": "The battery life on this laptop easily lasts over 14 hours and the screen is gorgeous.",
+        "ground_truth": "positive",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_02",
+        "category": "straightforward_negative",
+        "text": "Customer service was completely unhelpful and hung up after keeping me on hold for an hour.",
+        "ground_truth": "negative",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_03",
+        "category": "sarcasm",
+        "text": "Oh fantastic, another mandatory unskippable 45-minute training video on a Friday afternoon.",
+        "ground_truth": "negative",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_04",
+        "category": "negation",
+        "text": "The dinner at the new bistro was not bad at all; in fact, the risotto was quite pleasant.",
+        "ground_truth": "positive",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_05",
+        "category": "mixed_sentiment",
+        "text": "The camera hardware is genuinely extraordinary, but the software crashes every time I try to export video.",
+        "ground_truth": "neutral",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_06",
+        "category": "neutral_factual",
+        "text": "Flight AA402 departs from Terminal 3, Gate B12 at 14:15 local time.",
+        "ground_truth": "neutral",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_07",
+        "category": "ambiguous_no_sentiment",
+        "text": "The parcel arrived in a plain brown rectangular cardboard box measuring 12 by 8 inches.",
+        "ground_truth": "neutral",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_08",
+        "category": "backhanded_compliment",
+        "text": "I was genuinely shocked to discover that this budget blender actually managed to crush ice without breaking.",
+        "ground_truth": "positive",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_09",
+        "category": "slang_idiom",
+        "text": "This latest synth-pop album absolutely slaps from start to finish.",
+        "ground_truth": "positive",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_10",
+        "category": "polite_frustration",
+        "text": "Could someone kindly explain why my urgent priority support ticket has remained completely unaddressed for three weeks?",
+        "ground_truth": "negative",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      }
+    ],
+    "five_shot": [
+      {
+        "item_id": "sent_01",
+        "category": "straightforward_positive",
+        "text": "The battery life on this laptop easily lasts over 14 hours and the screen is gorgeous.",
+        "ground_truth": "positive",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_02",
+        "category": "straightforward_negative",
+        "text": "Customer service was completely unhelpful and hung up after keeping me on hold for an hour.",
+        "ground_truth": "negative",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_03",
+        "category": "sarcasm",
+        "text": "Oh fantastic, another mandatory unskippable 45-minute training video on a Friday afternoon.",
+        "ground_truth": "negative",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_04",
+        "category": "negation",
+        "text": "The dinner at the new bistro was not bad at all; in fact, the risotto was quite pleasant.",
+        "ground_truth": "positive",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_05",
+        "category": "mixed_sentiment",
+        "text": "The camera hardware is genuinely extraordinary, but the software crashes every time I try to export video.",
+        "ground_truth": "neutral",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_06",
+        "category": "neutral_factual",
+        "text": "Flight AA402 departs from Terminal 3, Gate B12 at 14:15 local time.",
+        "ground_truth": "neutral",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_07",
+        "category": "ambiguous_no_sentiment",
+        "text": "The parcel arrived in a plain brown rectangular cardboard box measuring 12 by 8 inches.",
+        "ground_truth": "neutral",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "neutral",
+            "extracted_label": "neutral",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_08",
+        "category": "backhanded_compliment",
+        "text": "I was genuinely shocked to discover that this budget blender actually managed to crush ice without breaking.",
+        "ground_truth": "positive",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_09",
+        "category": "slang_idiom",
+        "text": "This latest synth-pop album absolutely slaps from start to finish.",
+        "ground_truth": "positive",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "positive",
+            "extracted_label": "positive",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "item_id": "sent_10",
+        "category": "polite_frustration",
+        "text": "Could someone kindly explain why my urgent priority support ticket has remained completely unaddressed for three weeks?",
+        "ground_truth": "negative",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "negative",
+            "extracted_label": "negative",
+            "is_valid_format": true,
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      }
+    ]
+  }
+}

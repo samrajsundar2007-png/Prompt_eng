@@ -1,0 +1,65 @@
+{
+  "_note": "HUMAN REVIEW REQUIRED: Please review and verify the 'ground_truth' labels for all 10 items before running. All labels are strictly one of: 'positive', 'negative', 'neutral'.",
+  "inputs": [
+    {
+      "id": "sent_01",
+      "category": "straightforward_positive",
+      "text": "The battery life on this laptop easily lasts over 14 hours and the screen is gorgeous.",
+      "ground_truth": "positive"
+    },
+    {
+      "id": "sent_02",
+      "category": "straightforward_negative",
+      "text": "Customer service was completely unhelpful and hung up after keeping me on hold for an hour.",
+      "ground_truth": "negative"
+    },
+    {
+      "id": "sent_03",
+      "category": "sarcasm",
+      "text": "Oh fantastic, another mandatory unskippable 45-minute training video on a Friday afternoon.",
+      "ground_truth": "negative"
+    },
+    {
+      "id": "sent_04",
+      "category": "negation",
+      "text": "The dinner at the new bistro was not bad at all; in fact, the risotto was quite pleasant.",
+      "ground_truth": "positive"
+    },
+    {
+      "id": "sent_05",
+      "category": "mixed_sentiment",
+      "text": "The camera hardware is genuinely extraordinary, but the software crashes every time I try to export video.",
+      "ground_truth": "neutral"
+    },
+    {
+      "id": "sent_06",
+      "category": "neutral_factual",
+      "text": "Flight AA402 departs from Terminal 3, Gate B12 at 14:15 local time.",
+      "ground_truth": "neutral"
+    },
+    {
+      "id": "sent_07",
+      "category": "ambiguous_no_sentiment",
+      "text": "The parcel arrived in a plain brown rectangular cardboard box measuring 12 by 8 inches.",
+      "ground_truth": "neutral"
+    },
+    {
+      "id": "sent_08",
+      "category": "backhanded_compliment",
+      "text": "I was genuinely shocked to discover that this budget blender actually managed to crush ice without breaking.",
+      "ground_truth": "positive"
+    },
+    {
+      "id": "sent_09",
+      "category": "slang_idiom",
+      "text": "This latest synth-pop album absolutely slaps from start to finish.",
+      "ground_truth": "positive"
+    },
+    {
+      "id": "sent_10",
+      "category": "polite_frustration",
+      "text": "Could someone kindly explain why my urgent priority support ticket has remained completely unaddressed for three weeks?",
+      "ground_truth": "negative"
+    }
+  ]
+}

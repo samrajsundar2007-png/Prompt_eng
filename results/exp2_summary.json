@@ -1,0 +1,338 @@
+{
+  "problem_count": 6,
+  "total_runs_per_problem": 3,
+  "metrics": {
+    "direct": {
+      "total_calls": 18,
+      "correct_count": 3,
+      "accuracy": 16.67,
+      "inputs_with_full_run_agreement": 0,
+      "agreement_rate": 0.0
+    },
+    "cot": {
+      "total_calls": 18,
+      "correct_count": 18,
+      "accuracy": 100.0,
+      "inputs_with_full_run_agreement": 6,
+      "agreement_rate": 100.0
+    }
+  },
+  "details": {
+    "direct": [
+      {
+        "problem_id": "cot_01",
+        "title": "Bakery Croissant Inventory",
+        "ground_truth": "32",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "30",
+            "extracted_answer": "30",
+            "is_correct": false
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "31",
+            "extracted_answer": "31",
+            "is_correct": false
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "32",
+            "extracted_answer": "32",
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": false
+      },
+      {
+        "problem_id": "cot_02",
+        "title": "Commuter Train Passenger Count",
+        "ground_truth": "137",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "142",
+            "extracted_answer": "142",
+            "is_correct": false
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "140",
+            "extracted_answer": "140",
+            "is_correct": false
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "131",
+            "extracted_answer": "131",
+            "is_correct": false
+          }
+        ],
+        "all_runs_agree": false
+      },
+      {
+        "problem_id": "cot_03",
+        "title": "Workshop Inspection Backlog",
+        "ground_truth": "8",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "15",
+            "extracted_answer": "15",
+            "is_correct": false
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "8",
+            "extracted_answer": "8",
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "8",
+            "extracted_answer": "8",
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": false
+      },
+      {
+        "problem_id": "cot_04",
+        "title": "Community Garden Strawberry Harvest",
+        "ground_truth": "135",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "1,080",
+            "extracted_answer": "1,080",
+            "is_correct": false
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "1080",
+            "extracted_answer": "1080",
+            "is_correct": false
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "1080",
+            "extracted_answer": "1080",
+            "is_correct": false
+          }
+        ],
+        "all_runs_agree": false
+      },
+      {
+        "problem_id": "cot_05",
+        "title": "Four Runners Placement Puzzle",
+        "ground_truth": "Devon",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "Casey",
+            "extracted_answer": "Casey",
+            "is_correct": false
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "Casey",
+            "extracted_answer": "Casey",
+            "is_correct": false
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "Blake",
+            "extracted_answer": "Blake",
+            "is_correct": false
+          }
+        ],
+        "all_runs_agree": false
+      },
+      {
+        "problem_id": "cot_06",
+        "title": "Seating Arrangement Logic Puzzle",
+        "ground_truth": "David",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "Bob",
+            "extracted_answer": "Bob",
+            "is_correct": false
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "Alice",
+            "extracted_answer": "Alice",
+            "is_correct": false
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "Emma",
+            "extracted_answer": "Emma",
+            "is_correct": false
+          }
+        ],
+        "all_runs_agree": false
+      }
+    ],
+    "cot": [
+      {
+        "problem_id": "cot_01",
+        "title": "Bakery Croissant Inventory",
+        "ground_truth": "32",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "To find out how many croissants were donated to the shelter, we need to track the number of croissants remaining after each event step by step.\n\n1. **Initial number of croissants:**\n   There are 120 croissants made on Saturday morning.\n\n2. **First two hours (sales):**\n   They sell 40% of the croissants.\n   $$\\text{Croissants sold} = 40\\% \\text{ of } 120 = 0.40 \\times 120 = 48 \\text{ croissants}$$\n   $$\\text{Remaining croissants} = 120 - 48 = 72 \\text{ croissants}$$\n\n3. **Accident (dropped croissants):**\n   An employee drops 8 croissants.\n   $$\\text{Remaining croissants} = 72 - 8 = 64 \\text{ croissants}$$\n\n4. **In the afternoon (discounted sales):**\n   They sell half of the remaining croissants.\n   $$\\text{Croissants sold in afternoon} = \\frac{64}{2} = 32 \\text{ croissants}$$\n   $$\\text{Remaining croissants} = 64 - 32 = 32 \\text{ croissants}$$\n\n5. **Donation:**\n   The remaining croissants are donated to the shelter.\n   $$\\text{Donated croissants} = 32$$\n\nFINAL ANSWER: 32",
+            "extracted_answer": "32",
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "To find out how many croissants were donated to the shelter, we need to track the number of croissants step by step:\n\n1. **Initial amount:** \n   The bakery starts with 120 croissants.\n\n2. **First two hours (sales):** \n   They sell 40% of the croissants. \n   $40\\% \\text{ of } 120 = 0.40 \\times 120 = 48 \\text{ croissants}$.\n   Remaining croissants after the first two hours: \n   $120 - 48 = 72 \\text{ croissants}$.\n\n3. **Accidental drop:** \n   An employee drops and discards 8 croissants.\n   Remaining croissants after the accident: \n   $72 - 8 = 64 \\text{ croissants}$.\n\n4. **Afternoon sales:** \n   They sell half of the remaining croissants at a discounted price.\n   Half of 64 is $64 \\div 2 = 32 \\text{ croissants}$.\n   Remaining croissants after the afternoon sales: \n   $64 - 32 = 32 \\text{ croissants}$.\n\n5. **Donation:** \n   The final remaining 32 croissants are donated to the shelter.\n\nFINAL ANSWER: 32",
+            "extracted_answer": "32",
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "To find out how many croissants were donated to the shelter, let's break down the problem step by step based on the events of the day:\n\n1. **Initial amount of croissants:** \n   The bakery starts with 120 croissants.\n\n2. **First two hours of sales:** \n   They sell 40% of the croissants. \n   $40\\% \\text{ of } 120 = 0.40 \\times 120 = 48 \\text{ croissants}$.\n   Remaining croissants after the first two hours: $120 - 48 = 72 \\text{ croissants}$.\n\n3. **Accidental drop:** \n   An employee drops 8 croissants.\n   Remaining croissants after the accident: $72 - 8 = 64 \\text{ croissants}$.\n\n4. **Afternoon sales:** \n   They sell half of the remaining croissants.\n   Half of 64 is $64 \\div 2 = 32 \\text{ croissants}$.\n   Remaining croissants after the afternoon sales: $64 - 32 = 32 \\text{ croissants}$.\n\n5. **Donation to the shelter:** \n   The final remaining croissants are donated to the shelter.\n   Thus, 32 croissants are donated.\n\nFINAL ANSWER: 32",
+            "extracted_answer": "32",
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "problem_id": "cot_02",
+        "title": "Commuter Train Passenger Count",
+        "ground_truth": "137",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "To find out how many passengers exited at the final stop, let's track the number of passengers step by step throughout the journey:\n\n1. **Initial count:** \n   The train starts with 150 passengers.\n\n2. **At Stop A:** \n   * 30 passengers get off: $150 - 30 = 120$ passengers.\n   * 45 new passengers board: $120 + 45 = 165$ passengers.\n\n3. **At Stop B:** \n   * 20% of the current passengers get off: $20\\% \\text{ of } 165 = 0.20 \\times 165 = 33$ passengers get off.\n   * Remaining passengers: $165 - 33 = 132$ passengers.\n   * (Note: The ticket prices, number of passenger cars, and average speed are extraneous information not needed to solve this problem).\n\n4. **At Stop C:** \n   * 15 passengers board: $132 + 15 = 147$ passengers.\n   * 10 passengers get off: $147 - 10 = 137$ passengers.\n\n5. **At the final stop:** \n   Everyone remaining exits, which means all 137 passengers get off the train.\n\nFINAL ANSWER: 137",
+            "extracted_answer": "137",
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "To find the number of passengers who exited at the final stop, let's track the number of passengers step by step throughout the journey:\n\n1. **Initial count:** The train starts its journey with $150$ passengers.\n2. **At Stop A:** $30$ passengers get off, and $45$ new passengers board.\n   $$\\text{Passengers} = 150 - 30 + 45 = 165$$\n3. **At Stop B:** $20\\%$ of the current passengers get off, and nobody boards.\n   $$\\text{Passengers getting off} = 20\\% \\text{ of } 165 = 0.20 \\times 165 = 33$$\n   $$\\text{Remaining passengers} = 165 - 33 = 132$$\n4. **At Stop C:** $15$ passengers board and $10$ get off.\n   $$\\text{Passengers} = 132 + 15 - 10 = 137$$\n5. **At the final stop:** Everyone remaining exits. Since no other stops are mentioned, all $137$ passengers exit at the final stop. \n\n(Note: Information about ticket prices, number of passenger cars, and average speed are extraneous details not needed to solve for the final passenger count.)\n\nFINAL ANSWER: 137",
+            "extracted_answer": "137",
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "To find the number of passengers who exited at the final stop, let's track the number of passengers step by step throughout the journey:\n\n1. **Initial count:** The train starts with 150 passengers.\n   $$\\text{Passengers} = 150$$\n\n2. **At Stop A:** 30 passengers get off and 45 new passengers board.\n   $$\\text{Passengers} = 150 - 30 + 45 = 120 + 45 = 165$$\n\n3. **At Stop B:** 20% of the current passengers get off, and nobody boards.\n   - Number of passengers getting off = $20\\% \\text{ of } 165 = 0.20 \\times 165 = 33$\n   - Remaining passengers = $165 - 33 = 132$\n\n4. **At Stop C:** 15 passengers board and 10 get off.\n   $$\\text{Passengers} = 132 + 15 - 10 = 137$$\n\n5. **At the final stop:** Everyone remaining exits. Since no other stops are mentioned where passengers change, the number of passengers exiting at the final stop is 137.\n\nFINAL ANSWER: 137",
+            "extracted_answer": "137",
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "problem_id": "cot_03",
+        "title": "Workshop Inspection Backlog",
+        "ground_truth": "8",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "To find the total number of vehicles left uninspected after Tuesday's lunch break, let's break down the information step by step:\n\n1. **Initial Inventory on Monday Morning:**\n   - Bicycles: 18\n   - Scooters: 12\n   - Total initial vehicles = $18 + 12 = 30$\n\n2. **Inspection Times:**\n   - Each bicycle takes 45 minutes = $\\frac{45}{60}$ hours = $0.75$ hours.\n   - Each scooter takes 30 minutes = $\\frac{30}{60}$ hours = $0.5$ hours.\n\n3. **Monday's Work (6 hours, prioritizing bicycles):**\n   - Marcus works for 6 hours inspecting as many bicycles as possible.\n   - Number of bicycles he can inspect in 6 hours = $\\frac{6 \\text{ hours}}{0.75 \\text{ hours/bicycle}} = 8$ bicycles.\n   - Since there are 18 bicycles, after Monday he has $18 - 8 = 10$ bicycles remaining.\n   - He did not inspect any scooters on Monday, so all 12 scooters remain.\n\n4. **Tuesday's Work (before lunch):**\n   - First, he finishes the remaining bicycle inspections:\n     - Remaining bicycles = 10.\n     - All 10 remaining bicycles are inspected on Tuesday.\n   - Next, he inspects 4 scooters before his lunch break:\n     - Scooters inspected = 4.\n     - Remaining scooters = $12 - 4 = 8$.\n\n5. **Calculate Total Uninspected Vehicles After Tuesday's Lunch Break:**\n   - Remaining bicycles = $10 - 10 = 0$\n   - Remaining scooters = $12 - 4 = 8$\n   - Total vehicles uninspected = $0 + 8 = 8$\n\nFINAL ANSWER: 8",
+            "extracted_answer": "8",
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "To find the total number of vehicles left uninspected after Tuesday's lunch break, let's break down the information step by step:\n\n1. **Initial Inventory on Monday morning:**\n   - Bicycles = 18\n   - Scooters = 12\n   - Total initial vehicles = 18 + 12 = 30\n\n2. **Monday's Work:**\n   - Marcus works for 6 hours.\n   - His goal is to inspect as many bicycles as possible first.\n   - Each bicycle inspection takes 45 minutes, which is $\\frac{45}{60} = 0.75$ hours.\n   - In 6 hours, the number of bicycles he can inspect is:\n     $$\\frac{6 \\text{ hours}}{0.75 \\text{ hours/bicycle}} = 8 \\text{ bicycles}$$\n   - Since there are 18 bicycles available, he inspects 8 of them on Monday.\n   - Remaining bicycles after Monday = $18 - 8 = 10$.\n   - Scooters inspected on Monday = 0 (since he prioritizes bicycles).\n\n3. **Tuesday's Work (before lunch break):**\n   - He first finishes the remaining bicycle inspections.\n   - Remaining bicycles = 10.\n   - Time required to inspect 10 bicycles = $10 \\times 0.75 \\text{ hours} = 7.5 \\text{ hours}$ (Note: the problem just states he finishes them, so all 10 remaining bicycles are inspected).\n   - After finishing the bicycles, he then inspects 4 scooters.\n   - Initial scooters = 12.\n   - Scooters inspected on Tuesday = 4.\n   - Remaining scooters after Tuesday's lunch = $12 - 4 = 8$.\n\n4. **Total vehicles left uninspected:**\n   - Remaining bicycles = 0 (all 18 were inspected: 8 on Monday + 10 on Tuesday).\n   - Remaining scooters = 8 (out of the original 12, 4 were inspected on Tuesday).\n   - Total uninspected vehicles = 0 (bicycles) + 8 (scooters) = 8.\n\nFINAL ANSWER: 8",
+            "extracted_answer": "8",
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "To find the total number of vehicles left uninspected after Tuesday's lunch break, let's break down the information step by step:\n\n1. **Initial Inventory on Monday morning:**\n   - Bicycles = 18\n   - Scooters = 12\n   - Total initial vehicles = $18 + 12 = 30$\n\n2. **Inspection times:**\n   - 1 bicycle inspection = 45 minutes = 0.75 hours\n   - 1 scooter inspection = 30 minutes = 0.5 hours\n\n3. **Monday's Work:**\n   - Marcus works for 6 hours.\n   - He prioritizes inspecting as many bicycles as possible.\n   - Time required for all 18 bicycles = $18 \\times 0.75\\text{ hours} = 13.5\\text{ hours}$. Since he only has 6 hours, he cannot finish all of them on Monday.\n   - Number of bicycles Marcus can inspect in 6 hours = $\\frac{6\\text{ hours}}{0.75\\text{ hours/bicycle}} = 8$ bicycles.\n   - Bicycles left uninspected after Monday = $18 - 8 = 10$ bicycles.\n   - Scooters inspected on Monday = 0 (since he prioritizes bicycles).\n   - Scooters left uninspected after Monday = 12 scooters.\n\n4. **Tuesday's Work (before lunch break):**\n   - First, he finishes the remaining bicycle inspections:\n     - Remaining bicycles = 10.\n     - Time to finish remaining bicycles = $10 \\times 0.75 = 7.5$ hours (this just indicates he finishes all of them).\n     - Bicycles left after Tuesday's lunch = $10 - 10 = 0$.\n   - Next, he inspects 4 scooters before his lunch break:\n     - Scooters left uninspected = $12\\text{ (from Monday)} - 4\\text{ (inspected on Tuesday)} = 8$ scooters.\n\n5. **Total vehicles left uninspected after Tuesday's lunch break:**\n   - Remaining bicycles = 0\n   - Remaining scooters = 8\n   - Total remaining vehicles = $0 + 8 = 8$\n\nFINAL ANSWER: 8",
+            "extracted_answer": "8",
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "problem_id": "cot_04",
+        "title": "Community Garden Strawberry Harvest",
+        "ground_truth": "135",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "To find out how many cartons Elena keeps for making jam, let's break down the information step by step:\n\n1. **Calculate the total number of strawberries harvested:**\n   - Number of strawberry plants = 240\n   - Yield per plant per week = 15 strawberries\n   - Harvesting period = 2 weeks\n   - Total strawberries = $240 \\text{ plants} \\times 15 \\text{ strawberries/plant/week} \\times 2 \\text{ weeks}$\n   - Total strawberries = $240 \\times 30 = 7,200 \\text{ strawberries}$\n\n2. **Calculate the number of good (unbruised) strawberries:**\n   - Percentage of bruised strawberries = 10%\n   - Percentage of good strawberries = $100\\% - 10\\% = 90\\%$\n   - Good strawberries = $7,200 \\times 0.90 = 6,480 \\text{ strawberries}$\n\n3. **Calculate the total number of cartons packaged:**\n   - Each carton holds 12 strawberries.\n   - Total cartons = $6,480 \\div 12 = 540 \\text{ cartons}$\n\n4. **Calculate the number of cartons kept for making jam:**\n   - She sells 75% of the cartons at the farmers market.\n   - The percentage of cartons kept for jam = $100\\% - 75\\% = 25\\%$\n   - Cartons for jam = $540 \\times 0.25 = 135 \\text{ cartons}$\n\nFINAL ANSWER: 135",
+            "extracted_answer": "135",
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "To find out how many cartons Elena keeps for making jam, let's break the problem down step by step:\n\n1. **Calculate the total number of strawberries harvested:**\n   - Number of strawberry plants = 240\n   - Yield per plant per week = 15 strawberries\n   - Harvest duration = 2 weeks\n   - Total strawberries = $240 \\text{ plants} \\times 15 \\text{ strawberries/week} \\times 2 \\text{ weeks}$\n   - Total strawberries = $240 \\times 30 = 7,200 \\text{ strawberries}$\n\n2. **Calculate the number of good strawberries after sorting:**\n   - Percentage of bruised strawberries = 10%\n   - Percentage of good strawberries = $100\\% - 10\\% = 90\\%$\n   - Number of good strawberries = $7,200 \\times 0.90 = 6,480 \\text{ strawberries}$\n\n3. **Calculate the total number of cartons:**\n   - Cartons contain 12 strawberries each.\n   - Total cartons = $6,480 \\div 12 = 540 \\text{ cartons}$\n\n4. **Calculate the number of cartons kept for jam:**\n   - She sells 75% of the cartons at the farmers market.\n   - The remaining cartons kept for jam = $100\\% - 75\\% = 25\\%$\n   - Number of jam cartons = $540 \\times 0.25 = 135 \\text{ cartons}$\n\nFINAL ANSWER: 135",
+            "extracted_answer": "135",
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "To find out how many cartons of strawberries Elena keeps for making jam, let's break down the problem step by step:\n\n1. **Calculate the total number of strawberries harvested:**\n   - Number of strawberry plants = 240\n   - Yield per plant per week = 15 strawberries\n   - Harvest duration = 2 weeks\n   - Total strawberries = 240 plants $\\times$ 15 strawberries/plant/week $\\times$ 2 weeks\n   - Total strawberries = $240 \\times 30 = 7,200$ strawberries\n\n2. **Calculate the number of good strawberries after sorting:**\n   - Percentage of bruised strawberries = 10%\n   - Percentage of good strawberries = $100\\% - 10\\% = 90\\%$\n   - Good strawberries = $7,200 \\times 0.90 = 6,480$ strawberries\n\n3. **Calculate the total number of cartons filled:**\n   - Cartons contain 12 strawberries each.\n   - Total cartons = $6,480 \\div 12 = 540$ cartons\n\n4. **Calculate the number of cartons kept for jam:**\n   - Elena sells 75% of the cartons at the farmers market.\n   - Therefore, the percentage of cartons she keeps for jam is $100\\% - 75\\% = 25\\%$.\n   - Cartons kept for jam = $540 \\times 0.25 = 135$ cartons\n\nFINAL ANSWER: 135",
+            "extracted_answer": "135",
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "problem_id": "cot_05",
+        "title": "Four Runners Placement Puzzle",
+        "ground_truth": "Devon",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "To find out who finished in 2nd place, let's analyze the clues step by step:\n\n1. **Clue 1:** \"Blake finished immediately after Alex.\" This means their finishing positions are consecutive pairs in the order $(Alex, Blake)$. The possible positions for $(Alex, Blake)$ are (1st, 2nd), (2nd, 3rd), or (3rd, 4th).\n2. **Clue 4:** \"Alex did not finish in 1st place.\" \n   - Since Alex cannot be 1st, the possible positions for $(Alex, Blake)$ are reduced to **(2nd, 3rd)** or **(3rd, 4th)**.\n3. **Clue 3:** \"Devon did not finish in 4th place.\" \n4. **Clue 2:** \"Casey finished ahead of Devon.\" \n   - Since Casey is ahead of Devon and Devon is not 4th, Devon must be in either 2nd or 3rd place, and Casey must be in either 1st or 2nd place.\n\nLet's test the remaining possibilities for Alex and Blake:\n\n* **Case A: Alex is 3rd, Blake is 4th.**\n  - If Blake is 4th, then Devon cannot be 4th (Clue 3), which works. \n  - But what about Casey and Devon? If Alex is 3rd and Blake is 4th, the remaining positions for Casey and Devon are 1st and 2nd. \n  - This satisfies \"Casey finished ahead of Devon\" (Casey = 1st, Devon = 2nd).\n  - Let's check all clues for Case A (1st: Casey, 2nd: Devon, 3rd: Alex, 4th: Blake):\n    1. Blake finished immediately after Alex (Alex is 3rd, Blake is 4th) - **True**.\n    2. Casey finished ahead of Devon (1st vs 2nd) - **True**.\n    3. Devon did not finish in 4th (Devon is 2nd) - **True**.\n    4. Alex did not finish in 1st (Alex is 3rd) - **True**.\n  - In this case, **Devon** finished in 2nd place.\n\n* **Case B: Alex is 2nd, Blake is 3rd.**\n  - If Alex is 2nd, then Casey and Devon must take 1st and 4th. \n  - But Clue 3 states \"Devon did not finish in 4th place.\" This creates a contradiction if Devon is 4th. If Devon were 1st, then Casey would have to be ahead of Devon, which is impossible since 1st is the highest position. Thus, Case B is invalid.\n\nTherefore, the only valid finishing order is:\n1st: Casey\n2nd: Devon\n3rd: Alex\n4th: Blake\n\nFINAL ANSWER: Devon",
+            "extracted_answer": "Devon",
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "To determine who finished in 2nd place, let's analyze the clues step by step:\n\n1. **Clue 4**: Alex did not finish in 1st place. This means Alex could be 2nd, 3rd, or 4th.\n2. **Clue 1**: Blake finished immediately after Alex. This gives us the consecutive pair (Alex, Blake). \n   - Since Blake must come after Alex, Alex cannot be in 4th place (otherwise Blake would have nowhere to go). Therefore, Alex can only be in 1st, 2nd, or 3rd, which means Blake can be in 2nd, 3rd, or 4th.\n   - However, since Alex is not in 1st (Clue 4), Alex must be either in 2nd or 3rd place. \n   - If Alex is in 3rd place, Blake is in 4th place.\n   - If Alex is in 2nd place, Blake is in 3rd place.\n   - (Note: Alex cannot be 1st, so Blake cannot be 2nd *unless* Alex is 1st, which is false. Wait, let's re-verify: if Blake is 2nd, Alex must be 1st. But Clue 4 says Alex is not 1st. Therefore, Blake cannot be 2nd).\n   - Let's check the possible positions for the (Alex, Blake) pair:\n     - Can they be 3rd and 4th? Yes (Alex = 3rd, Blake = 4th).\n     - Can they be 2nd and 3rd? Yes (Alex = 2nd, Blake = 3rd).\n     - Can they be 1st and 2nd? No, because Alex would be 1st, violating Clue 4.\n\n3. **Clue 3**: Devon did not finish in 4th place. \n   - The available positions for Devon are 1st, 2nd, or 3rd.\n\n4. **Clue 2**: Casey finished ahead of Devon.\n   - This means Devon cannot be 1st (someone must be ahead of Devon), so Devon must be in 2nd or 3rd place.\n\nLet's test the two valid positions for the (Alex, Blake) pair:\n\n* **Scenario A: Alex is 3rd, Blake is 4th.**\n  - If Blake is 4th, the remaining positions for Casey and Devon are 1st and 2nd.\n  - Since Casey finished ahead of Devon (Clue 2), Casey must be 1st and Devon must be 2nd.\n  - Let's check all clues for Scenario A:\n    - 1. Blake (4th) finished immediately after Alex (3rd). (Valid)\n    - 2. Casey (1st) finished ahead of Devon (2nd). (Valid)\n    - 3. Devon is in 2nd place, which is not 4th. (Valid)\n    - 4. Alex is in 3rd place, which is not 1st. (Valid)\n  - In this scenario, the finishing order is: 1st: Casey, 2nd: Devon, 3rd: Alex, 4th: Blake.\n\n* **Scenario B: Alex is 2nd, Blake is 3rd.**\n  - If Alex is 2nd, then Devon must be 1st (since Devon cannot be 4th, and 3rd is taken by Blake).\n  - But if Devon is 1st, where does Casey go? Casey must finish ahead of Devon (Clue 2), which is impossible if Devon is 1st. Thus, Scenario B is invalid.\n\nTherefore, the only valid finishing order is:\n- 1st: Casey\n- 2nd: Devon\n- 3rd: Alex\n- 4th: Blake\n\nFINAL ANSWER: Devon",
+            "extracted_answer": "Devon",
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "To determine who finished in 2nd place, let's analyze the clues step by step:\n\n1. **Clue 1:** Blake finished immediately after Alex (the order is Alex then Blake, i.e., A-B).\n2. **Clue 2:** Casey finished ahead of Devon (C is before D).\n3. **Clue 3:** Devon did not finish in 4th place (Devon is in 1st, 2nd, or 3rd).\n4. **Clue 4:** Alex did not finish in 1st place (Alex is in 2nd, 3rd, or 4th).\n\nFrom Clue 1, Alex and Blake must take up two consecutive spots. The possible pairs of consecutive spots for (Alex, Blake) are:\n- (1st, 2nd)\n- (2nd, 3rd)\n- (3rd, 4th)\n\nHowever, Clue 4 states that Alex cannot be in 1st place. This eliminates the (1st, 2nd) pair for Alex and Blake. Therefore, Alex and Blake must occupy either:\n- 2nd and 3rd place, OR\n- 3rd and 4th place.\n\nLet's test these two remaining possibilities:\n\n**Scenario A: Alex is 3rd, Blake is 4th.**\n- If Blake is 4th, Alex is 3rd.\n- That leaves 1st and 2nd place for Casey and Devon.\n- Clue 2 says Casey finished ahead of Devon. So Casey must be 1st and Devon must be 2nd.\n- Let's check Clue 3: Devon did not finish in 4th place. In this scenario, Devon is in 2nd place, which satisfies Clue 3.\n- Let's check all positions for Scenario A:\n  - 1st: Casey\n  - 2nd: Devon\n  - 3rd: Alex\n  - 4th: Blake\n- Does this satisfy Clue 1? Blake finished immediately after Alex (Alex is 3rd, Blake is 4th). Yes.\n- Does this satisfy Clue 2? Casey finished ahead of Devon (Casey is 1st, Devon is 2nd). Yes.\n- Does this satisfy Clue 3? Devon did not finish in 4th (Devon is 2nd). Yes.\n- Does this satisfy Clue 4? Alex did not finish in 1st (Alex is 3rd). Yes.\n\n**Scenario B: Alex is 2nd, Blake is 3rd.**\n- If Alex is 2nd and Blake is 3rd, then 1st and 4th places are left for Casey and Devon.\n- Clue 3 states that Devon did not finish in 4th place. Therefore, Devon must be 1st, which leaves Casey for 4th place.\n- Let's check Clue 2: Casey finished ahead of Devon. But here, Devon is 1st and Casey is 4th, meaning Devon finished ahead of Casey. This contradicts Clue 2. Thus, Scenario B is invalid.\n\nTherefore, the only valid finishing order is:\n1st: Casey\n2nd: Devon\n3rd: Alex\n4th: Blake\n\nFINAL ANSWER: Devon",
+            "extracted_answer": "Devon",
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      },
+      {
+        "problem_id": "cot_06",
+        "title": "Seating Arrangement Logic Puzzle",
+        "ground_truth": "David",
+        "runs": [
+          {
+            "run_idx": 1,
+            "raw_response": "To find out who sits in seat 4, let's analyze the conditions step by step:\n\n1. **Seat 3 is fixed**: According to condition 1, Charlie sits in seat 3.\n   - The seating arrangement looks like: `[ _, _, Charlie, _, _ ]` (Seats 1 to 5).\n\n2. **David's position**: According to condition 3, David does not sit in seat 1 or seat 5. Since seat 3 is already taken by Charlie, David must sit in either seat 2 or seat 4.\n\n3. **Alice and Bob's positions**: According to condition 2, Alice sits to the immediate left of Bob. This means they must occupy two adjacent empty seats as a pair: `(Alice, Bob)`. \n   - The available seats are 1, 2, 4, and 5. \n   - Since Charlie is in seat 3, the only available adjacent pairs of empty seats are (1, 2) or (4, 5).\n\n4. **Testing the pairs for Alice and Bob**:\n   - **Case A**: If Alice and Bob take seats 1 and 2, then Alice is in 1 and Bob is in 2. \n     - Remaining seats for David and Emma are 4 and 5.\n     - Condition 3 states David cannot be in seat 5, so David must be in seat 4.\n     - This leaves seat 5 for Emma. \n     - Let's check Condition 4: \"Emma sits somewhere to the right of Charlie.\" Since Charlie is in 3 and Emma is in 5, this holds true.\n     - Arrangement: Alice (1), Bob (2), Charlie (3), David (4), Emma (5). In this case, David is in seat 4.\n\n   - **Case B**: If Alice and Bob take seats 4 and 5, then Alice is in 4 and Bob is in 5.\n     - Remaining seats for David and Emma are 1 and 2.\n     - Condition 3 states David cannot be in seat 1, so David must be in seat 2.\n     - This leaves seat 1 for Emma.\n     - Let's check Condition 4: \"Emma sits somewhere to the right of Charlie.\" But Emma is in seat 1, which is to the *left* of Charlie (seat 3). This violates Condition 4. Therefore, Case B is impossible.\n\nThus, the only valid arrangement is Alice (1), Bob (2), Charlie (3), David (4), and Emma (5).\n\nFINAL ANSWER: David",
+            "extracted_answer": "David",
+            "is_correct": true
+          },
+          {
+            "run_idx": 2,
+            "raw_response": "To find out who sits in seat 4, let's analyze the conditions step by step for the five seats (1, 2, 3, 4, 5):\n\n1. **Condition 1:** Charlie sits in seat 3.\n   - Seat 1: [ ]\n   - Seat 2: [ ]\n   - Seat 3: Charlie\n   - Seat 4: [ ]\n   - Seat 5: [ ]\n\n2. **Condition 2:** Alice sits to the immediate left of Bob. This means Alice and Bob must take two consecutive empty seats in the order (Alice, Bob). \n   - The remaining empty seats are 1, 2, 4, and 5. \n   - The only consecutive available pairs are (1, 2) or (4, 5).\n\n3. **Condition 3:** David does not sit in seat 1 or seat 5.\n   - Since David cannot be in seat 1 or seat 5, David must occupy one of the remaining available middle seats. \n   - Since seat 3 is already taken by Charlie, David must sit in seat 2 or seat 4.\n\nLet's test the placement of Alice and Bob (Condition 2):\n- **Possibility A:** Alice and Bob take seats 4 and 5 (Alice in 4, Bob in 5).\n  - Current arrangement: [ ], [ ], Charlie (3), Alice (4), Bob (5).\n  - Now we need to place David and Emma in the remaining seats 1 and 2.\n  - Since David cannot sit in seat 1 (Condition 3), David must sit in seat 2.\n  - This leaves Emma to sit in seat 1.\n  - Let's check Condition 4: \"Emma sits somewhere to the right of Charlie.\" In this case, Emma is in seat 1, which is to the *left* of Charlie (seat 3). This violates Condition 4. Thus, Possibility A is incorrect.\n\n- **Possibility B:** Alice and Bob take seats 1 and 2 (Alice in 1, Bob in 2).\n  - Current arrangement: Alice (1), Bob (2), Charlie (3), [ ], [ ].\n  - Now we need to place David and Emma in the remaining seats 4 and 5.\n  - Condition 3 states David does not sit in seat 5. Therefore, David must sit in seat 4.\n  - This leaves Emma to sit in seat 5.\n  - Let's check Condition 4: \"Emma sits somewhere to the right of Charlie.\" Emma is in seat 5, and Charlie is in seat 3. This condition is satisfied.\n  - Let's check all conditions:\n    - Charlie is in seat 3 (Valid).\n    - Alice (seat 1) is to the immediate left of Bob (seat 2) (Valid).\n    - David is in seat 4 (neither seat 1 nor 5) (Valid).\n    - Emma is in seat 5 (to the right of Charlie in seat 3) (Valid).\n\nThe final seating arrangement from left to right is: Alice (1), Bob (2), Charlie (3), David (4), Emma (5).\n\nThus, David sits in seat 4.\n\nFINAL ANSWER: David",
+            "extracted_answer": "David",
+            "is_correct": true
+          },
+          {
+            "run_idx": 3,
+            "raw_response": "Let's solve the seating arrangement step by step using the given conditions for the five seats (1, 2, 3, 4, 5):\n\n1. **Condition 1:** Charlie sits in seat 3.\n   - Seat 1: [ ]\n   - Seat 2: [ ]\n   - Seat 3: **Charlie**\n   - Seat 4: [ ]\n   - Seat 5: [ ]\n\n2. **Condition 3:** David does not sit in seat 1 or seat 5.\n   - Since seat 3 is already taken by Charlie, David must sit in either seat 2 or seat 4.\n\n3. **Condition 2:** Alice sits to the immediate left of Bob.\n   - This means Alice and Bob must occupy two adjacent empty seats where Alice is on the left and Bob is on the right (i.e., the pair [Alice, Bob]).\n   - The remaining empty seats are 1, 2, 4, and 5. Since Charlie is in seat 3, the only available consecutive pair of empty seats for Alice and Bob is **seat 1 and seat 2**.\n   - Therefore, Alice is in seat 1 and Bob is in seat 2.\n\n   Let's update the seating chart:\n   - Seat 1: **Alice**\n   - Seat 2: **Bob**\n   - Seat 3: **Charlie**\n   - Seat 4: [ ]\n   - Seat 5: [ ]\n\n4. **Condition 4:** Emma sits somewhere to the right of Charlie.\n   - The only remaining empty seats are 4 and 5. Since David cannot sit in seat 5 (Condition 3), David must sit in **seat 4**, and Emma must sit in **seat 5**.\n\nLet's check all conditions:\n- Charlie is in seat 3 (Check).\n- Alice (seat 1) is to the immediate left of Bob (seat 2) (Check).\n- David is in seat 4, which is not seat 1 or seat 5 (Check).\n- Emma is in seat 5, which is to the right of Charlie in seat 3 (Check).\n\nThus, David sits in seat 4.\n\nFINAL ANSWER: David",
+            "extracted_answer": "David",
+            "is_correct": true
+          }
+        ],
+        "all_runs_agree": true
+      }
+    ]
+  }
+}

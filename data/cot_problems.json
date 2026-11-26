@@ -1,0 +1,85 @@
+{
+  "_note": "HUMAN REVIEW REQUIRED: Multi-step reasoning problems with ground truth answers. Verify answers before running.",
+  "problems": [
+    {
+      "id": "cot_01",
+      "title": "Bakery Croissant Inventory",
+      "question": "A bakery makes 120 croissants on Saturday morning. The head baker uses 15 kg of flour which cost $45. In the first two hours, they sell 40% of the croissants at $3.50 each. Then, an employee accidentally drops 8 croissants on the floor and discards them. In the afternoon, they sell half of the remaining croissants at a discounted price of $2.50 each. The remaining croissants are donated to a shelter at 5:00 PM. How many croissants were donated to the shelter?",
+      "ground_truth": "32",
+      "reasoning_steps": [
+        "Total croissants made = 120 (flour cost of $45 is distractor info).",
+        "Morning sales: 40% of 120 = 48 sold. Remaining = 120 - 48 = 72.",
+        "Damaged/dropped: 72 - 8 = 64 remaining.",
+        "Afternoon sales: Half of remaining = 64 / 2 = 32 sold. Remaining = 64 - 32 = 32.",
+        "Donated croissants = 32."
+      ]
+    },
+    {
+      "id": "cot_02",
+      "title": "Commuter Train Passenger Count",
+      "question": "A commuter train starts its journey with 150 passengers. The ticket costs $4.50 per adult and $2.50 per child. At Stop A, 30 passengers get off and 45 new passengers board. At Stop B, 20% of the current passengers get off, and nobody boards. The train has 6 passenger cars and travels at an average speed of 60 km/h. At Stop C, 15 passengers board and 10 get off. At the final stop, everyone remaining exits. How many passengers exited at the final stop?",
+      "ground_truth": "137",
+      "reasoning_steps": [
+        "Initial passengers = 150 (ticket prices are distractor).",
+        "Stop A: 150 - 30 + 45 = 165 passengers.",
+        "Stop B: 20% of 165 = 33 get off. 165 - 33 = 132 passengers remaining (car count and speed are distractors).",
+        "Stop C: 132 + 15 - 10 = 137 passengers.",
+        "Final stop: All 137 passengers exit."
+      ]
+    },
+    {
+      "id": "cot_03",
+      "title": "Workshop Inspection Backlog",
+      "question": "Marcus runs a small workshop repairing bicycles and scooters. He charges $25 per hour for labor. On Monday morning, he has 18 bicycles and 12 scooters waiting to be inspected. Each bicycle inspection takes 45 minutes, while each scooter inspection takes 30 minutes. His workshop has an area of 500 square feet. Marcus works for 6 hours on Monday inspecting as many bicycles as possible. On Tuesday, he finishes the remaining bicycle inspections and then inspects 4 scooters before his lunch break. How many total vehicles (bicycles plus scooters) are left uninspected after Tuesday's lunch break?",
+      "ground_truth": "8",
+      "reasoning_steps": [
+        "Monday: 6 hours = 360 minutes. Each bicycle inspection = 45 minutes. 360 / 45 = 8 bicycles inspected.",
+        "Remaining bicycles after Monday = 18 - 8 = 10 bicycles. 12 scooters remaining.",
+        "Tuesday morning: Marcus finishes the remaining 10 bicycle inspections (labor rate and area are distractor). Remaining bicycles = 0.",
+        "Tuesday before lunch: He inspects 4 scooters. Remaining scooters = 12 - 4 = 8 scooters.",
+        "Total uninspected vehicles after Tuesday lunch = 0 bicycles + 8 scooters = 8 vehicles."
+      ]
+    },
+    {
+      "id": "cot_04",
+      "title": "Community Garden Strawberry Harvest",
+      "question": "Elena manages a community garden with 240 strawberry plants. Last year the garden produced 150 kg of tomatoes. Each strawberry plant yields 15 strawberries per week during peak season. She harvests all strawberries over a 2-week period. During sorting, 10% of the total harvested strawberries are found to be bruised and are composted. Elena packages the remaining good strawberries into cartons of 12. She sells 75% of the cartons at a farmers market for $4.00 per carton and keeps the rest for making jam. How many cartons does Elena keep for making jam?",
+      "ground_truth": "135",
+      "reasoning_steps": [
+        "Yield per week = 240 * 15 = 3,600 strawberries (tomato harvest is distractor).",
+        "Total harvested over 2 weeks = 3,600 * 2 = 7,200 strawberries.",
+        "Bruised: 10% of 7,200 = 720 composted. Good strawberries = 7,200 - 720 = 6,480.",
+        "Cartons packaged = 6,480 / 12 = 540 cartons.",
+        "Cartons sold = 75% of 540 = 405. Cartons kept for jam = 540 - 405 = 135 cartons."
+      ]
+    },
+    {
+      "id": "cot_05",
+      "title": "Four Runners Placement Puzzle",
+      "question": "Four runners—Alex, Blake, Casey, and Devon—finished a race in 1st, 2nd, 3rd, and 4th place with no ties. Consider the following clues:\n1. Blake finished immediately after Alex.\n2. Casey finished ahead of Devon.\n3. Devon did not finish in 4th place.\n4. Alex did not finish in 1st place.\nWho finished in 2nd place?",
+      "ground_truth": "Devon",
+      "reasoning_steps": [
+        "Alex and Blake finish consecutively as (Alex, Blake) because Blake is immediately after Alex.",
+        "Alex is not 1st (Clue 4), so the pair (Alex, Blake) can only be positions (2, 3) or (3, 4).",
+        "If (Alex, Blake) are at (2, 3), the remaining spots for Casey and Devon are 1 and 4. Since Casey is ahead of Devon (Clue 2), Casey is 1 and Devon is 4. But Clue 3 states Devon is not 4th. Contradiction! Hence (Alex, Blake) cannot be (2, 3).",
+        "Therefore, (Alex, Blake) must occupy positions (3, 4). Alex is 3rd and Blake is 4th.",
+        "Remaining positions 1 and 2 belong to Casey and Devon. Since Casey finished ahead of Devon, Casey is 1st and Devon is 2nd.",
+        "Devon is not 4th (satisfies Clue 3). Thus, 2nd place is Devon."
+      ]
+    },
+    {
+      "id": "cot_06",
+      "title": "Seating Arrangement Logic Puzzle",
+      "question": "Five colleagues—Alice, Bob, Charlie, David, and Emma—sit in a row of five adjacent seats numbered 1 to 5 from left to right. Consider these conditions:\n1. Charlie sits in seat 3.\n2. Alice sits to the immediate left of Bob.\n3. David does not sit in seat 1 or seat 5.\n4. Emma sits somewhere to the right of Charlie.\nWho sits in seat 4?",
+      "ground_truth": "David",
+      "reasoning_steps": [
+        "Seat layout: 1, 2, 3, 4, 5. Seat 3 is Charlie: [_, _, Charlie, _, _].",
+        "Alice and Bob sit side-by-side as (Alice, Bob) because Alice is immediately left of Bob. The available pairs of adjacent seats are (1, 2) or (4, 5).",
+        "Emma must sit to the right of Charlie (seat 4 or 5). If (Alice, Bob) occupied (4, 5), there would be no seat left for Emma to the right of Charlie. Therefore, Alice and Bob must occupy seats 1 and 2 (Alice in 1, Bob in 2).",
+        "This leaves seats 4 and 5 for David and Emma.",
+        "David cannot sit in seat 5 (Clue 3). Therefore, David must sit in seat 4.",
+        "Emma takes seat 5, which satisfies being to the right of Charlie. Thus, seat 4 is occupied by David."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,857 @@
+{
+  "inputs_count": 8,
+  "metrics": {
+    "v1": {
+      "total_inputs": 8,
+      "parse_success_count": 0,
+      "parse_success_rate": 0.0,
+      "schema_valid_count": 0,
+      "schema_valid_rate": 0.0,
+      "value_correct_count": 0,
+      "value_correct_rate": 0.0
+    },
+    "v2": {
+      "total_inputs": 8,
+      "parse_success_count": 8,
+      "parse_success_rate": 100.0,
+      "schema_valid_count": 8,
+      "schema_valid_rate": 100.0,
+      "value_correct_count": 6,
+      "value_correct_rate": 75.0
+    },
+    "v3": {
+      "total_inputs": 8,
+      "parse_success_count": 8,
+      "parse_success_rate": 100.0,
+      "schema_valid_count": 8,
+      "schema_valid_rate": 100.0,
+      "value_correct_count": 7,
+      "value_correct_rate": 87.5
+    },
+    "v4": {
+      "total_inputs": 8,
+      "parse_success_count": 8,
+      "parse_success_rate": 100.0,
+      "schema_valid_count": 8,
+      "schema_valid_rate": 100.0,
+      "value_correct_count": 7,
+      "value_correct_rate": 87.5
+    }
+  },
+  "prompt_templates": {
+    "v1": "Extract the transaction details from the following text and return JSON.\n\nText: {text}",
+    "v2": "Extract the transaction details from the following text into JSON.\nReturn only JSON, no markdown formatting or backticks.\n\nSchema:\n{{\n  \"name\": string or null,\n  \"date\": \"YYYY-MM-DD\" or null,\n  \"amount\": number or null,\n  \"currency\": string or null\n}}\n\nText: {text}",
+    "v3": "Extract the transaction details from the following text into JSON.\nReturn only JSON, no markdown formatting or backticks.\n\nSchema:\n{{\n  \"name\": string or null,\n  \"date\": \"YYYY-MM-DD\" or null,\n  \"amount\": number or null,\n  \"currency\": string or null\n}}\n\nExample 1:\nText: \"On January 5th, 2026, Alice Morgan paid $450 to the consulting agency.\"\nOutput:\n{{\"name\": \"Alice Morgan\", \"date\": \"2026-01-05\", \"amount\": 450.0, \"currency\": \"USD\"}}\n\nExample 2:\nText: \"A transfer of 300 euros was processed on 2025-12-01 with no customer specified.\"\nOutput:\n{{\"name\": null, \"date\": \"2025-12-01\", \"amount\": 300.0, \"currency\": \"EUR\"}}\n\nText: {text}\nOutput:",
+    "v4": "Native Structured Output (response_mime_type='application/json' + ExtractedTransaction) + PROMPT_V3"
+  },
+  "details": {
+    "v1": [
+      {
+        "item_id": "struct_01",
+        "description": "Informal date and written amount",
+        "text": "During our quarterly meeting, Sarah Jenkins confirmed the wire transfer of twelve hundred dollars was finalized on the 3rd of March, 2026 for the consulting project.",
+        "ground_truth": {
+          "name": "Sarah Jenkins",
+          "date": "2026-03-03",
+          "amount": 1200.0,
+          "currency": "USD"
+        },
+        "raw_response": "```json\n{\n  \"sender\": null,\n  \"recipient\": null,\n  \"amount\": 1200.00,\n  \"currency\": \"USD\",\n  \"date\": \"2026-03-03\",\n  \"payment_method\": \"wire transfer\",\n  \"purpose\": \"consulting project\",\n  \"confirmed_by\": \"Sarah Jenkins\"\n}\n```",
+        "eval": {
+          "parse_success": false,
+          "parse_error": "Expecting value: line 1 column 1 (char 0)",
+          "schema_valid": false,
+          "schema_error": null,
+          "value_correct": false,
+          "value_mismatches": [],
+          "parsed_json": null
+        }
+      },
+      {
+        "item_id": "struct_02",
+        "description": "Two names in paragraph (sender and recipient)",
+        "text": "Finance manager David Miller received an invoice settlement payment of £3,450.00 from client Marcus Vance on 2025-11-14 via bank transfer.",
+        "ground_truth": {
+          "name": "Marcus Vance",
+          "date": "2025-11-14",
+          "amount": 3450.0,
+          "currency": "GBP"
+        },
+        "raw_response": "```json\n{\n  \"recipient\": \"David Miller\",\n  \"recipient_title\": \"Finance manager\",\n  \"amount\": 3450.00,\n  \"currency\": \"GBP\",\n  \"sender\": \"Marcus Vance\",\n  \"date\": \"2025-11-14\",\n  \"payment_method\": \"bank transfer\",\n  \"transaction_type\": \"invoice settlement\"\n}\n```",
+        "eval": {
+          "parse_success": false,
+          "parse_error": "Expecting value: line 1 column 1 (char 0)",
+          "schema_valid": false,
+          "schema_error": null,
+          "value_correct": false,
+          "value_mismatches": [],
+          "parsed_json": null
+        }
+      },
+      {
+        "item_id": "struct_03",
+        "description": "Missing date field (should be null)",
+        "text": "The equipment deposit of 850 Canadian dollars was submitted by Elena Rostova last week, though the exact transaction date was not recorded on the receipt.",
+        "ground_truth": {
+          "name": "Elena Rostova",
+          "date": null,
+          "amount": 850.0,
+          "currency": "CAD"
+        },
+        "raw_response": "```json\n{\n  \"transaction_type\": \"equipment deposit\",\n  \"amount\": 850,\n  \"currency\": \"CAD\",\n  \"currency_name\": \"Canadian dollars\",\n  \"payer\": \"Elena Rostova\",\n  \"date\": null\n}\n```",
+        "eval": {
+          "parse_success": false,
+          "parse_error": "Expecting value: line 1 column 1 (char 0)",
+          "schema_valid": false,
+          "schema_error": null,
+          "value_correct": false,
+          "value_mismatches": [],
+          "parsed_json": null
+        }
+      },
+      {
+        "item_id": "struct_04",
+        "description": "Foreign currency symbol and European date format",
+        "text": "A reimbursement claim for €4,200.50 was approved for Dr. Julian Alvarez on 18th of October, 2025 following the international medical conference.",
+        "ground_truth": {
+          "name": "Julian Alvarez",
+          "date": "2025-10-18",
+          "amount": 4200.5,
+          "currency": "EUR"
+        },
+        "raw_response": "```json\n{\n  \"transaction_type\": \"reimbursement claim\",\n  \"amount\": 4200.50,\n  \"currency\": \"EUR\",\n  \"beneficiary\": \"Dr. Julian Alvarez\",\n  \"date\": \"2025-10-18\",\n  \"status\": \"approved\",\n  \"description\": \"International medical conference\"\n}\n```",
+        "eval": {
+          "parse_success": false,
+          "parse_error": "Expecting value: line 1 column 1 (char 0)",
+          "schema_valid": false,
+          "schema_error": null,
+          "value_correct": false,
+          "value_mismatches": [],
+          "parsed_json": null
+        }
+      },
+      {
+        "item_id": "struct_05",
+        "description": "High conversational noise with irrelevant dates and quantities",
+        "text": "Hey team, just following up on our 10 AM standup where we discussed the 5 bug tickets. Rachel Green paid the annual licensing fee of 2500 dollars on 2026-01-15 after we closed 3 major milestone tasks.",
+        "ground_truth": {
+          "name": "Rachel Green",
+          "date": "2026-01-15",
+          "amount": 2500.0,
+          "currency": "USD"
+        },
+        "raw_response": "```json\n{\n  \"payer\": \"Rachel Green\",\n  \"amount\": 2500,\n  \"currency\": \"USD\",\n  \"description\": \"annual licensing fee\",\n  \"date\": \"2026-01-15\"\n}\n```",
+        "eval": {
+          "parse_success": false,
+          "parse_error": "Expecting value: line 1 column 1 (char 0)",
+          "schema_valid": false,
+          "schema_error": null,
+          "value_correct": false,
+          "value_mismatches": [],
+          "parsed_json": null
+        }
+      },
+      {
+        "item_id": "struct_06",
+        "description": "Missing amount field (should be null)",
+        "text": "On 2025-08-22, Robert Chen signed the procurement contract for the upcoming server hardware installation, but the final billing sum is still pending vendor quote approval.",
+        "ground_truth": {
+          "name": "Robert Chen",
+          "date": "2025-08-22",
+          "amount": null,
+          "currency": null
+        },
+        "raw_response": "```json\n{\n  \"date\": \"2025-08-22\",\n  \"person\": \"Robert Chen\",\n  \"action\": \"signed procurement contract\",\n  \"item\": \"server hardware installation\",\n  \"billing_status\": \"pending vendor quote approval\",\n  \"amount\": null\n}\n```",
+        "eval": {
+          "parse_success": false,
+          "parse_error": "Expecting value: line 1 column 1 (char 0)",
+          "schema_valid": false,
+          "schema_error": null,
+          "value_correct": false,
+          "value_mismatches": [],
+          "parsed_json": null
+        }
+      },
+      {
+        "item_id": "struct_07",
+        "description": "Written amount with cents and date with slashes",
+        "text": "Please note that Emily Watson completed the vendor retainer payment of seven hundred fifty dollars and fifty cents on 04/12/2026 according to the ledger.",
+        "ground_truth": {
+          "name": "Emily Watson",
+          "date": "2026-04-12",
+          "amount": 750.5,
+          "currency": "USD"
+        },
+        "raw_response": "```json\n{\n  \"payer\": \"Emily Watson\",\n  \"recipient\": \"vendor\",\n  \"purpose\": \"retainer payment\",\n  \"amount\": 750.50,\n  \"currency\": \"USD\",\n  \"date\": \"2026-04-12\"\n}\n```",
+        "eval": {
+          "parse_success": false,
+          "parse_error": "Expecting value: line 1 column 1 (char 0)",
+          "schema_valid": false,
+          "schema_error": null,
+          "value_correct": false,
+          "value_mismatches": [],
+          "parsed_json": null
+        }
+      },
+      {
+        "item_id": "struct_08",
+        "description": "Missing party name (passive voice)",
+        "text": "An audit penalty charge of 920 Australian dollars was processed and recorded into the corporate system on 2026-02-28 without listing the specific responsible employee name.",
+        "ground_truth": {
+          "name": null,
+          "date": "2026-02-28",
+          "amount": 920.0,
+          "currency": "AUD"
+        },
+        "raw_response": "```json\n{\n  \"transaction_type\": \"audit penalty charge\",\n  \"amount\": 920,\n  \"currency\": \"AUD\",\n  \"currency_name\": \"Australian dollars\",\n  \"date\": \"2026-02-28\",\n  \"employee_name\": null\n}\n```",
+        "eval": {
+          "parse_success": false,
+          "parse_error": "Expecting value: line 1 column 1 (char 0)",
+          "schema_valid": false,
+          "schema_error": null,
+          "value_correct": false,
+          "value_mismatches": [],
+          "parsed_json": null
+        }
+      }
+    ],
+    "v2": [
+      {
+        "item_id": "struct_01",
+        "description": "Informal date and written amount",
+        "text": "During our quarterly meeting, Sarah Jenkins confirmed the wire transfer of twelve hundred dollars was finalized on the 3rd of March, 2026 for the consulting project.",
+        "ground_truth": {
+          "name": "Sarah Jenkins",
+          "date": "2026-03-03",
+          "amount": 1200.0,
+          "currency": "USD"
+        },
+        "raw_response": "{\n  \"name\": \"Sarah Jenkins\",\n  \"date\": \"2026-03-03\",\n  \"amount\": 1200.0,\n  \"currency\": \"USD\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Sarah Jenkins",
+            "date": "2026-03-03",
+            "amount": 1200.0,
+            "currency": "USD"
+          }
+        }
+      },
+      {
+        "item_id": "struct_02",
+        "description": "Two names in paragraph (sender and recipient)",
+        "text": "Finance manager David Miller received an invoice settlement payment of £3,450.00 from client Marcus Vance on 2025-11-14 via bank transfer.",
+        "ground_truth": {
+          "name": "Marcus Vance",
+          "date": "2025-11-14",
+          "amount": 3450.0,
+          "currency": "GBP"
+        },
+        "raw_response": "{\n  \"name\": \"Marcus Vance\",\n  \"date\": \"2025-11-14\",\n  \"amount\": 3450.00,\n  \"currency\": \"GBP\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Marcus Vance",
+            "date": "2025-11-14",
+            "amount": 3450.0,
+            "currency": "GBP"
+          }
+        }
+      },
+      {
+        "item_id": "struct_03",
+        "description": "Missing date field (should be null)",
+        "text": "The equipment deposit of 850 Canadian dollars was submitted by Elena Rostova last week, though the exact transaction date was not recorded on the receipt.",
+        "ground_truth": {
+          "name": "Elena Rostova",
+          "date": null,
+          "amount": 850.0,
+          "currency": "CAD"
+        },
+        "raw_response": "{\n  \"name\": \"Elena Rostova\",\n  \"date\": null,\n  \"amount\": 850,\n  \"currency\": \"CAD\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Elena Rostova",
+            "date": null,
+            "amount": 850,
+            "currency": "CAD"
+          }
+        }
+      },
+      {
+        "item_id": "struct_04",
+        "description": "Foreign currency symbol and European date format",
+        "text": "A reimbursement claim for €4,200.50 was approved for Dr. Julian Alvarez on 18th of October, 2025 following the international medical conference.",
+        "ground_truth": {
+          "name": "Julian Alvarez",
+          "date": "2025-10-18",
+          "amount": 4200.5,
+          "currency": "EUR"
+        },
+        "raw_response": "{\n  \"name\": \"Dr. Julian Alvarez\",\n  \"date\": \"2025-10-18\",\n  \"amount\": 4200.50,\n  \"currency\": \"EUR\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": false,
+          "value_mismatches": [
+            "name: expected Julian Alvarez, got Dr. Julian Alvarez"
+          ],
+          "parsed_json": {
+            "name": "Dr. Julian Alvarez",
+            "date": "2025-10-18",
+            "amount": 4200.5,
+            "currency": "EUR"
+          }
+        }
+      },
+      {
+        "item_id": "struct_05",
+        "description": "High conversational noise with irrelevant dates and quantities",
+        "text": "Hey team, just following up on our 10 AM standup where we discussed the 5 bug tickets. Rachel Green paid the annual licensing fee of 2500 dollars on 2026-01-15 after we closed 3 major milestone tasks.",
+        "ground_truth": {
+          "name": "Rachel Green",
+          "date": "2026-01-15",
+          "amount": 2500.0,
+          "currency": "USD"
+        },
+        "raw_response": "{\n  \"name\": \"Rachel Green\",\n  \"date\": \"2026-01-15\",\n  \"amount\": 2500,\n  \"currency\": \"USD\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Rachel Green",
+            "date": "2026-01-15",
+            "amount": 2500,
+            "currency": "USD"
+          }
+        }
+      },
+      {
+        "item_id": "struct_06",
+        "description": "Missing amount field (should be null)",
+        "text": "On 2025-08-22, Robert Chen signed the procurement contract for the upcoming server hardware installation, but the final billing sum is still pending vendor quote approval.",
+        "ground_truth": {
+          "name": "Robert Chen",
+          "date": "2025-08-22",
+          "amount": null,
+          "currency": null
+        },
+        "raw_response": "{\n  \"name\": \"Robert Chen\",\n  \"date\": \"2025-08-22\",\n  \"amount\": null,\n  \"currency\": null\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Robert Chen",
+            "date": "2025-08-22",
+            "amount": null,
+            "currency": null
+          }
+        }
+      },
+      {
+        "item_id": "struct_07",
+        "description": "Written amount with cents and date with slashes",
+        "text": "Please note that Emily Watson completed the vendor retainer payment of seven hundred fifty dollars and fifty cents on 04/12/2026 according to the ledger.",
+        "ground_truth": {
+          "name": "Emily Watson",
+          "date": "2026-04-12",
+          "amount": 750.5,
+          "currency": "USD"
+        },
+        "raw_response": "{\n  \"name\": \"Emily Watson\",\n  \"date\": \"2026-04-12\",\n  \"amount\": 750.50,\n  \"currency\": \"USD\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Emily Watson",
+            "date": "2026-04-12",
+            "amount": 750.5,
+            "currency": "USD"
+          }
+        }
+      },
+      {
+        "item_id": "struct_08",
+        "description": "Missing party name (passive voice)",
+        "text": "An audit penalty charge of 920 Australian dollars was processed and recorded into the corporate system on 2026-02-28 without listing the specific responsible employee name.",
+        "ground_truth": {
+          "name": null,
+          "date": "2026-02-28",
+          "amount": 920.0,
+          "currency": "AUD"
+        },
+        "raw_response": "{\n  \"name\": null,\n  \"date\": \"2026-02-28\",\n  \"amount\": 920,\n  \"currency\": \"Australian dollars\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": false,
+          "value_mismatches": [
+            "currency: expected AUD, got Australian dollars"
+          ],
+          "parsed_json": {
+            "name": null,
+            "date": "2026-02-28",
+            "amount": 920,
+            "currency": "Australian dollars"
+          }
+        }
+      }
+    ],
+    "v3": [
+      {
+        "item_id": "struct_01",
+        "description": "Informal date and written amount",
+        "text": "During our quarterly meeting, Sarah Jenkins confirmed the wire transfer of twelve hundred dollars was finalized on the 3rd of March, 2026 for the consulting project.",
+        "ground_truth": {
+          "name": "Sarah Jenkins",
+          "date": "2026-03-03",
+          "amount": 1200.0,
+          "currency": "USD"
+        },
+        "raw_response": "{\n  \"name\": \"Sarah Jenkins\",\n  \"date\": \"2026-03-03\",\n  \"amount\": 1200.0,\n  \"currency\": \"USD\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Sarah Jenkins",
+            "date": "2026-03-03",
+            "amount": 1200.0,
+            "currency": "USD"
+          }
+        }
+      },
+      {
+        "item_id": "struct_02",
+        "description": "Two names in paragraph (sender and recipient)",
+        "text": "Finance manager David Miller received an invoice settlement payment of £3,450.00 from client Marcus Vance on 2025-11-14 via bank transfer.",
+        "ground_truth": {
+          "name": "Marcus Vance",
+          "date": "2025-11-14",
+          "amount": 3450.0,
+          "currency": "GBP"
+        },
+        "raw_response": "{\n  \"name\": \"Marcus Vance\",\n  \"date\": \"2025-11-14\",\n  \"amount\": 3450.0,\n  \"currency\": \"GBP\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Marcus Vance",
+            "date": "2025-11-14",
+            "amount": 3450.0,
+            "currency": "GBP"
+          }
+        }
+      },
+      {
+        "item_id": "struct_03",
+        "description": "Missing date field (should be null)",
+        "text": "The equipment deposit of 850 Canadian dollars was submitted by Elena Rostova last week, though the exact transaction date was not recorded on the receipt.",
+        "ground_truth": {
+          "name": "Elena Rostova",
+          "date": null,
+          "amount": 850.0,
+          "currency": "CAD"
+        },
+        "raw_response": "{\"name\": \"Elena Rostova\", \"date\": null, \"amount\": 850.0, \"currency\": \"CAD\"}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Elena Rostova",
+            "date": null,
+            "amount": 850.0,
+            "currency": "CAD"
+          }
+        }
+      },
+      {
+        "item_id": "struct_04",
+        "description": "Foreign currency symbol and European date format",
+        "text": "A reimbursement claim for €4,200.50 was approved for Dr. Julian Alvarez on 18th of October, 2025 following the international medical conference.",
+        "ground_truth": {
+          "name": "Julian Alvarez",
+          "date": "2025-10-18",
+          "amount": 4200.5,
+          "currency": "EUR"
+        },
+        "raw_response": "{\"name\": \"Dr. Julian Alvarez\", \"date\": \"2025-10-18\", \"amount\": 4200.5, \"currency\": \"EUR\"}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": false,
+          "value_mismatches": [
+            "name: expected Julian Alvarez, got Dr. Julian Alvarez"
+          ],
+          "parsed_json": {
+            "name": "Dr. Julian Alvarez",
+            "date": "2025-10-18",
+            "amount": 4200.5,
+            "currency": "EUR"
+          }
+        }
+      },
+      {
+        "item_id": "struct_05",
+        "description": "High conversational noise with irrelevant dates and quantities",
+        "text": "Hey team, just following up on our 10 AM standup where we discussed the 5 bug tickets. Rachel Green paid the annual licensing fee of 2500 dollars on 2026-01-15 after we closed 3 major milestone tasks.",
+        "ground_truth": {
+          "name": "Rachel Green",
+          "date": "2026-01-15",
+          "amount": 2500.0,
+          "currency": "USD"
+        },
+        "raw_response": "{\"name\": \"Rachel Green\", \"date\": \"2026-01-15\", \"amount\": 2500.0, \"currency\": \"USD\"}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Rachel Green",
+            "date": "2026-01-15",
+            "amount": 2500.0,
+            "currency": "USD"
+          }
+        }
+      },
+      {
+        "item_id": "struct_06",
+        "description": "Missing amount field (should be null)",
+        "text": "On 2025-08-22, Robert Chen signed the procurement contract for the upcoming server hardware installation, but the final billing sum is still pending vendor quote approval.",
+        "ground_truth": {
+          "name": "Robert Chen",
+          "date": "2025-08-22",
+          "amount": null,
+          "currency": null
+        },
+        "raw_response": "{\"name\": \"Robert Chen\", \"date\": \"2025-08-22\", \"amount\": null, \"currency\": null}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Robert Chen",
+            "date": "2025-08-22",
+            "amount": null,
+            "currency": null
+          }
+        }
+      },
+      {
+        "item_id": "struct_07",
+        "description": "Written amount with cents and date with slashes",
+        "text": "Please note that Emily Watson completed the vendor retainer payment of seven hundred fifty dollars and fifty cents on 04/12/2026 according to the ledger.",
+        "ground_truth": {
+          "name": "Emily Watson",
+          "date": "2026-04-12",
+          "amount": 750.5,
+          "currency": "USD"
+        },
+        "raw_response": "{\"name\": \"Emily Watson\", \"date\": \"2026-04-12\", \"amount\": 750.5, \"currency\": \"USD\"}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Emily Watson",
+            "date": "2026-04-12",
+            "amount": 750.5,
+            "currency": "USD"
+          }
+        }
+      },
+      {
+        "item_id": "struct_08",
+        "description": "Missing party name (passive voice)",
+        "text": "An audit penalty charge of 920 Australian dollars was processed and recorded into the corporate system on 2026-02-28 without listing the specific responsible employee name.",
+        "ground_truth": {
+          "name": null,
+          "date": "2026-02-28",
+          "amount": 920.0,
+          "currency": "AUD"
+        },
+        "raw_response": "{\"name\": null, \"date\": \"2026-02-28\", \"amount\": 920.0, \"currency\": \"AUD\"}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": null,
+            "date": "2026-02-28",
+            "amount": 920.0,
+            "currency": "AUD"
+          }
+        }
+      }
+    ],
+    "v4": [
+      {
+        "item_id": "struct_01",
+        "description": "Informal date and written amount",
+        "text": "During our quarterly meeting, Sarah Jenkins confirmed the wire transfer of twelve hundred dollars was finalized on the 3rd of March, 2026 for the consulting project.",
+        "ground_truth": {
+          "name": "Sarah Jenkins",
+          "date": "2026-03-03",
+          "amount": 1200.0,
+          "currency": "USD"
+        },
+        "raw_response": "{\n  \"name\": \"Sarah Jenkins\",\n  \"date\": \"2026-03-03\",\n  \"amount\": 1200.0,\n  \"currency\": \"USD\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Sarah Jenkins",
+            "date": "2026-03-03",
+            "amount": 1200.0,
+            "currency": "USD"
+          }
+        }
+      },
+      {
+        "item_id": "struct_02",
+        "description": "Two names in paragraph (sender and recipient)",
+        "text": "Finance manager David Miller received an invoice settlement payment of £3,450.00 from client Marcus Vance on 2025-11-14 via bank transfer.",
+        "ground_truth": {
+          "name": "Marcus Vance",
+          "date": "2025-11-14",
+          "amount": 3450.0,
+          "currency": "GBP"
+        },
+        "raw_response": "{\n  \"name\": \"Marcus Vance\",\n  \"date\": \"2025-11-14\",\n  \"amount\": 3450.0,\n  \"currency\": \"GBP\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Marcus Vance",
+            "date": "2025-11-14",
+            "amount": 3450.0,
+            "currency": "GBP"
+          }
+        }
+      },
+      {
+        "item_id": "struct_03",
+        "description": "Missing date field (should be null)",
+        "text": "The equipment deposit of 850 Canadian dollars was submitted by Elena Rostova last week, though the exact transaction date was not recorded on the receipt.",
+        "ground_truth": {
+          "name": "Elena Rostova",
+          "date": null,
+          "amount": 850.0,
+          "currency": "CAD"
+        },
+        "raw_response": "{\n  \"name\": \"Elena Rostova\",\n  \"date\": null,\n  \"amount\": 850.0,\n  \"currency\": \"CAD\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Elena Rostova",
+            "date": null,
+            "amount": 850.0,
+            "currency": "CAD"
+          }
+        }
+      },
+      {
+        "item_id": "struct_04",
+        "description": "Foreign currency symbol and European date format",
+        "text": "A reimbursement claim for €4,200.50 was approved for Dr. Julian Alvarez on 18th of October, 2025 following the international medical conference.",
+        "ground_truth": {
+          "name": "Julian Alvarez",
+          "date": "2025-10-18",
+          "amount": 4200.5,
+          "currency": "EUR"
+        },
+        "raw_response": "{\n  \"name\": \"Dr. Julian Alvarez\",\n  \"date\": \"2025-10-18\",\n  \"amount\": 4200.5,\n  \"currency\": \"EUR\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": false,
+          "value_mismatches": [
+            "name: expected Julian Alvarez, got Dr. Julian Alvarez"
+          ],
+          "parsed_json": {
+            "name": "Dr. Julian Alvarez",
+            "date": "2025-10-18",
+            "amount": 4200.5,
+            "currency": "EUR"
+          }
+        }
+      },
+      {
+        "item_id": "struct_05",
+        "description": "High conversational noise with irrelevant dates and quantities",
+        "text": "Hey team, just following up on our 10 AM standup where we discussed the 5 bug tickets. Rachel Green paid the annual licensing fee of 2500 dollars on 2026-01-15 after we closed 3 major milestone tasks.",
+        "ground_truth": {
+          "name": "Rachel Green",
+          "date": "2026-01-15",
+          "amount": 2500.0,
+          "currency": "USD"
+        },
+        "raw_response": "{\n  \"name\": \"Rachel Green\",\n  \"date\": \"2026-01-15\",\n  \"amount\": 2500.0,\n  \"currency\": \"USD\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Rachel Green",
+            "date": "2026-01-15",
+            "amount": 2500.0,
+            "currency": "USD"
+          }
+        }
+      },
+      {
+        "item_id": "struct_06",
+        "description": "Missing amount field (should be null)",
+        "text": "On 2025-08-22, Robert Chen signed the procurement contract for the upcoming server hardware installation, but the final billing sum is still pending vendor quote approval.",
+        "ground_truth": {
+          "name": "Robert Chen",
+          "date": "2025-08-22",
+          "amount": null,
+          "currency": null
+        },
+        "raw_response": "{\n  \"name\": \"Robert Chen\",\n  \"date\": \"2025-08-22\",\n  \"amount\": null,\n  \"currency\": null\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Robert Chen",
+            "date": "2025-08-22",
+            "amount": null,
+            "currency": null
+          }
+        }
+      },
+      {
+        "item_id": "struct_07",
+        "description": "Written amount with cents and date with slashes",
+        "text": "Please note that Emily Watson completed the vendor retainer payment of seven hundred fifty dollars and fifty cents on 04/12/2026 according to the ledger.",
+        "ground_truth": {
+          "name": "Emily Watson",
+          "date": "2026-04-12",
+          "amount": 750.5,
+          "currency": "USD"
+        },
+        "raw_response": "{\n  \"name\": \"Emily Watson\",\n  \"date\": \"2026-04-12\",\n  \"amount\": 750.50,\n  \"currency\": \"USD\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": "Emily Watson",
+            "date": "2026-04-12",
+            "amount": 750.5,
+            "currency": "USD"
+          }
+        }
+      },
+      {
+        "item_id": "struct_08",
+        "description": "Missing party name (passive voice)",
+        "text": "An audit penalty charge of 920 Australian dollars was processed and recorded into the corporate system on 2026-02-28 without listing the specific responsible employee name.",
+        "ground_truth": {
+          "name": null,
+          "date": "2026-02-28",
+          "amount": 920.0,
+          "currency": "AUD"
+        },
+        "raw_response": "{\n  \"name\": null,\n  \"date\": \"2026-02-28\",\n  \"amount\": 920.0,\n  \"currency\": \"AUD\"\n}",
+        "eval": {
+          "parse_success": true,
+          "parse_error": null,
+          "schema_valid": true,
+          "schema_error": null,
+          "value_correct": true,
+          "value_mismatches": [],
+          "parsed_json": {
+            "name": null,
+            "date": "2026-02-28",
+            "amount": 920.0,
+            "currency": "AUD"
+          }
+        }
+      }
+    ]
+  }
+}
